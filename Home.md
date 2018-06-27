@@ -1,2 +1,4 @@
 # OMICRON-GNURadio
-This repository contains the work done by the Communications and Signal Theory department (TSC) of the university King Juan Carlos (URJC), inside the project [OMICRON](http://tsc.urjc.es/wikiOMICRON/index.php/Project_OMICRON).
+This repository contains the work done by the Communications and Signal Theory department (TSC) of the university King Juan Carlos (URJC), inside the project [OMICRON](http://tsc.urjc.es/wikiOMICRON/index.php/Project_OMICRON), funded by the Spanish Ministerio de Economía y Competitividad.
+
+The aim of this work is to develop a real Orthogonal Frequency Division Multiplexing (OFDM) transceiver which is capable of adapting the Modulation and Coding Scheme (MCS) to the wireless channel variations, both in time and frequency domains. This feature will mean an improvement of the espectral efficiency of the transceiver, due to the special characteristics of the wireless channels.
