@@ -1,1 +1,2 @@
 # OMICRON-GNURadio
+This repository contains the work done by the Communications and Signal Theory department (TSC) of the university King Juan Carlos (URJC), inside the project [OMICRON](http://tsc.urjc.es/wikiOMICRON/index.php/Project_OMICRON).
