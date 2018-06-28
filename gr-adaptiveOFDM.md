@@ -15,8 +15,25 @@ sudo make clean-build
 ```
 
 ## Blocks
-* **WiFi MAC / Parse MAC**: this block implements the 802.11 MAC processing. 
-   * EJEMPLO!
+* **WiFi MAC / Parse MAC**: this is a hierarchical block which process packages at MAC level, following the instructions defined on the 802.11 standard. It receives data from higher levels such as the application level, and use it for creat MAC Data packages which are send to the physical (PHY) level, along with the MCS that should be used. It also receives packages from the PHY level. In this case, it reads the headers, interpret the type of message that has been received, and print a summary of its contend if needed. 
+
+  * Ports:
+    * _app in_: asynchronous input port for receiving messages with data that needs to be prepared and transmitted. 
+    * _phy in_: asynchronous input port where messages from the PHY level are received.
+    * _app out_: asynchronous output port where the content of MAC Data frames is send.
+    * _phy out_: asynchronous output port for send MAC frames to the PHY level so they can be transmitted.
+    * _per_: asynchronous port which communicate the estimated PER of the communication so it can be monitored in real time.
+    * _frame data_: output port which send the summarised information about each received Data frame, such as the SNR or the MCS used.
+
+  * Parameters:
+    * _SRC MAC_:
+    * _DST MAC_:
+    * _BSS MAC_:
+    * _Debug_:
+    * _Tx Packets File_:
+    * _Rx Packets File_:
+
+
 * **WiFi PHY Hier**:
 
 ## Example files
