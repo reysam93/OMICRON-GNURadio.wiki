@@ -4,7 +4,7 @@ This code implements an IEEE 802.11 standard transceiver based on OFDM for in po
 
 However, the channel estimation will only be valid for a short period of time in which the channel module will stay the same. This period of time is known as the **coherence time**, and it is necessary to periodically estimate the estate of the channel, at least every coherence time, adapting the MCS to its variations. For this reason, the transmission of ACKs has been implemented. Any time the receiver receives a MAC Data frame, it will send an ACK message to the transmitter in BPSK 1/2, so the transmitter will be able to update the channel estate, modifying the MCS if necessary.
 
-TODO: Add an example
+TODO: Add a video example
 
 
 ## Installation
@@ -14,8 +14,9 @@ cd gr-adaptiveOFDM/
 sudo make clean-build
 ```
 
-
 ## Blocks
-* **WiFi MAC / Parse MAC**:
+* **WiFi MAC / Parse MAC**: this block implements the 802.11 MAC processing. 
+   * EJEMPLO!
 * **WiFi PHY Hier**:
 
+## Example files
