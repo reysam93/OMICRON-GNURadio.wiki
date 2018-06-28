@@ -28,6 +28,9 @@ It is also posible install the contents of each separated module manually. For t
 
 The steps for manually each module are available in the wiki page of each module.
 
+## Troubleshooting: missing blocks
+Depending on the GNU Radio version, it is posible that after installing one of all of the modules, some of the blocks inside the examples appear  as missing, especially the **WiFi PHY Hier** block. In that case, first make sure that the repository **gr-ieee-802.11** is correctly installed, as the code used here is based on that repository, as has already been mentioned. When this is checked, you may need to execute the wifi_phy_hier.grc block, inside the example folder of each module, with GNU Radio Companion (GRC), and then, restart GRC. After that, the block should already being installed along with the others and the examples should work fine.
+
 ## Contents
 ### gr-adaptiveOFDM
 This module includes the blocks necessary for creating a Wi-Fi transceiver capable of adapt the MCS to the time variations of the channel. This is compatible with the 802.11 standard and presents a few examples, both simulated and real.
