@@ -1,17 +1,19 @@
 # Time Adaptive transceiver
 ## What is this?
-This code implements an IEEE 802.11 standard transceiver based on OFDM for in point to point transmissions capable of automatically selecting the desired MCS based on the current channel state. For being able to select the best MCS possible the transmitter....
+This code implements an IEEE 802.11 standard transceiver based on OFDM for in point to point transmissions capable of automatically selecting the desired MCS based on the current channel state. For being able to select the best MCS possible the transmitter needs to know the channel state. This is achieve by estimating the minimum SNR of every message that the transceiver receives and assuming that the **channel is symmetric**. Knowing the SNR, the modulation used will be the one which maximise the espectral efficiency while assuring a packet error rate (PER) less than a 10%.
 
-The channel is estimated at the transmitter and the modulation and coding is selected according to the desired SNR, so when the module of the channel is low the transmitter will select a more robust modulation with a reduced rate. As wireless channels are time variant, different modulations will be used during transmission, using the highest rate possible while assuring a package error rate (PER) less than a 10%.
+However, the channel estimation will only be valid for a short period of time in which the channel module will stay the same. This period of time is known as the **coherence time**, and it is necessary to periodically estimate the estate of the channel, at least every coherence time, adapting the MCS to its variations. For this reason, the transmission of ACKs has been implemented. Any time the receiver receives a MAC Data frame, it will send an ACK message to the transmitter in BPSK 1/2, so the transmitter will be able to update the channel estate, modifying the MCS if necessary.
+
+TODO: Add an example
+
 
 ## Installation
+For manually installing this module it is necessary to [install the dependencies](https://github.com/reysam93/OMICRON-GNURadio/wiki#manual-installation-and-dependencies) first. After that, it is posible to install it by executing te following commands, assuming that you are in the root directory of this repository:
+```
+cd gr-adaptiveOFDM/
+sudo make clean-build
+```
 
 ## Blocks
 
 
-
-For the channel state information at the transmitter (CSIT), a symmetric channel is assumed. Also, it is assumed that the noise power is the same in both ends of the communication. This way, every time a new WiFi frame is receive, its SNR is estimated, and it is used to select the modulation and the redundancy of the transmission. However, this estimation will only be used during a brief time, while the channel is considering to be the same, being this time the coherent time of the channel.
-
-In the IEEE 802.11 standard, the same modulation must be used for all OFDM symbols inside a WiFi frame, and for all subcarriers inside a symbol. Taking this into account, the SNR used for selecting the modulation and coding is the minimum SNR among all the subcarriers instead of the mean SNR for assuring a more robust encoding.
-
-Finally, for assuring that the channel estimation is updated frequently, the transmission of ACKs has also been implemented. Any time the receiver receives a WiFi data frame, it will send an ACK message to the transmitter in BPSK, so the transmitter will be able to adapt the modulation and coding used if the channel is different.
