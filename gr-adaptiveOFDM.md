@@ -15,25 +15,30 @@ sudo make clean-build
 ```
 
 ## Blocks
-* **WiFi MAC / Parse MAC**: this is a hierarchical block which process packages at MAC level, following the instructions defined on the 802.11 standard. It receives data from higher levels such as the application level, and use it for creat MAC Data packages which are send to the physical (PHY) level, along with the MCS that should be used. It also receives packages from the PHY level. In this case, it reads the headers, interpret the type of message that has been received, and print a summary of its contend if needed. 
+* **_WiFi MAC / Parse MAC_**: this is a hierarchical block which process packages at MAC level, following the instructions defined on the 802.11 standard. It receives data from higher levels such as the application level, and use it for creat MAC Data packages which are send to the physical (PHY) level, along with the MCS that should be used. It also receives packages from the PHY level. In this case, it reads the headers, interpret the type of message that has been received, and print a summary of its contend if needed. 
 
   * Ports:
-    * _app in_: asynchronous input port for receiving messages with data that needs to be prepared and transmitted. 
-    * _phy in_: asynchronous input port where messages from the PHY level are received.
-    * _app out_: asynchronous output port where the content of MAC Data frames is send.
-    * _phy out_: asynchronous output port for send MAC frames to the PHY level so they can be transmitted.
-    * _per_: asynchronous port which communicate the estimated PER of the communication so it can be monitored in real time.
-    * _frame data_: output port which send the summarised information about each received Data frame, such as the SNR or the MCS used.
+    * *app in*: asynchronous input port for receiving messages with data that needs to be prepared and transmitted. 
+    * *phy in*: asynchronous input port where messages from the PHY level are received.
+    * *app out*: asynchronous output port where the content of MAC Data frames is send.
+    * *phy out*: asynchronous output port for send MAC frames to the PHY level so they can be transmitted.
+    * *per*: asynchronous port which communicate the estimated PER of the communication so it can be monitored in real time.
+    * *frame data*: output port which send the summarised information about each received Data frame, such as the SNR or the MCS used.
 
   * Parameters:
-    * _SRC MAC_: MAC address for the transceiver. It will be used for the source address field of the MAC frames.
-    * _DST MAC_: MAC address of the receiver. It will be used for the destiny address field of the MAC frames.
-    * _BSS MAC_: MAC address of the Basic Service Set (BSS). Currently not used.
-    * _Debug_: boolean value indicating if the block should print debug information, such as the summary of the received MAC frames.
-    * _Tx Packets File_: path for a file where the number of transmitted packets will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
-    * _Rx Packets File_: path for a file where the number of received packets will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
+    * *SRC MAC*: MAC address for the transceiver. It will be used for the source address field of the MAC frames.
+    * *DST MAC*: MAC address of the receiver. It will be used for the destiny address field of the MAC frames.
+    * *BSS MAC*: MAC address of the Basic Service Set (BSS). Currently not used.
+    * *Debug*: boolean value indicating if the block should print debug information, such as the summary of the received MAC frames.
+    * *Tx Packets File*: path for a file where the number of transmitted packets will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
+    * *Rx Packets File*: path for a file where the number of received packets will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
 
+* **_WiFi MAC_**:
 
-* **WiFi PHY Hier**:
+* **_WiFi Parse MAC_**:
+
+* **_WiFi PHY Hier_**:
+
+* **_Write Frame Data_**:
 
 ## Example files
