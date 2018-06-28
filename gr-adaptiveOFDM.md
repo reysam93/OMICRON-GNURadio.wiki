@@ -14,6 +14,8 @@ cd gr-adaptiveOFDM/
 sudo make clean-build
 ```
 
-## Blocks
 
+## Blocks
+* **WiFi MAC / Parse MAC**:
+* **WiFi PHY Hier**:
 
