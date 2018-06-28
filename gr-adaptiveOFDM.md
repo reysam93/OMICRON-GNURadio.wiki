@@ -26,12 +26,12 @@ sudo make clean-build
     * _frame data_: output port which send the summarised information about each received Data frame, such as the SNR or the MCS used.
 
   * Parameters:
-    * _SRC MAC_:
-    * _DST MAC_:
-    * _BSS MAC_:
-    * _Debug_:
-    * _Tx Packets File_:
-    * _Rx Packets File_:
+    * _SRC MAC_: MAC address for the transceiver. It will be used for the source address field of the MAC frames.
+    * _DST MAC_: MAC address of the receiver. It will be used for the destiny address field of the MAC frames.
+    * _BSS MAC_: MAC address of the Basic Service Set (BSS). Currently not used.
+    * _Debug_: boolean value indicating if the block should print debug information, such as the summary of the received MAC frames.
+    * _Tx Packets File_: path for a file where the number of transmitted packets will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
+    * _Rx Packets File_: path for a file where the number of received packets will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
 
 
 * **WiFi PHY Hier**:
