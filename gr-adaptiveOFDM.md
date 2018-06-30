@@ -67,5 +67,15 @@ Parameters:
 * **tx_enc**: path for a file where the encoding used for transmitting messages will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
 
 ### Write Frame Data:
+The purpose of this block is summarise and write information about the communication process for measuring its performance. For every received frame, this block receives one asynchronous message from the **WiFi MAC / Parse MAC** block containing information about about each frame, so this block can process it and save it into the specified files.
+Ports:
+* **frame data**: input port where messages with the desired information is received. 
+
+Parameters:
+* **SNR File**: path for the file where the estimated channel SNR is saved. If left to "", no file will be created.
+* **SNR var File**: path for the file where the maximum and minimum estimated channel SNR is saved, so the SNR variance may be known. If left to "", no file will be created.
+* **Encoding File**: path for the file where the MCS used by the received messages is saved. If left to "", no file will be created.
+* **Frame Delay File**: path for the file where the frame delay is saved. If left to "", no file will be created.
+* **Debug**: if set to True this block will write on the console the same information that it writes on the specified files.
 
 ## Example files
