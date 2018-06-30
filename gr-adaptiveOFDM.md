@@ -46,7 +46,7 @@ A hierarchical block which, also following the instructions of the 802.11 standa
 Ports:
 * **mac_in**: asynchronous port for receiving MAC frames which will be prepared for their transmission.
 * **samp_in**: synchronous port where the complex samples received by the antenna are processed. New messages are received and detected in this port.
-* **mac_out**: 
+* **mac_out**: when a received 
 * **samp_out**:
 * **carrier**:
 
