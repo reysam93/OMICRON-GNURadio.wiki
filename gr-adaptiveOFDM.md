@@ -46,12 +46,25 @@ A hierarchical block which, also following the instructions of the 802.11 standa
 Ports:
 * **mac_in**: asynchronous port for receiving MAC frames which will be prepared for their transmission.
 * **samp_in**: synchronous port where the complex samples received by the antenna are processed. New messages are received and detected in this port.
-* **mac_out**: when a received 
-* **samp_out**:
-* **carrier**:
+* **mac_out**: output port where MAC frames that have been received and processed are send.
+* **samp_out**: output port where the data ready to be transmitted is send as complex numbers.
+* **carrier**: this output port is meant for debug and monitoring. The received symbols inside the OFDM subcarriers are send to this port as asynchronous messages so they can be plotted.
 
 Parameters:
+* **bandwidth**: represent the bandwidth of the OFDM symbol. The supported options are 5 MHz, 10 MHz, and 20 MHz, as defined in the 802.11 standard.  
+* **chan_est**: indicates the algorithm that will be used to estimate the channel state and how has the received messages modified by this channel. The value should be an integer, and the different options are:
 
+[INSERT CHANNELS ESTIMATE ALGORITHM!]
+
+* **debug_encoding**: boolean value meant for debugging. It indicates if the transceiver should use the decided MCS based on the SNR, or a fixed value choose at the start of the execution, indicated on the _encoding_ parameter.
+* **delay_file**: path for a file where the delay between received frames will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
+* **encoding**: this integer value represent the fixed encoding that will be used if the _debug_encoding_ is set to true. The posible options, and the associated MCS are:
+
+[INSERT MCS AND ITS VALUE]
+
+* **frequency**: this parameter represents the carrier frequency in which the receiver antenna will be listening. It will be used for correcting the channel's effects over the received messages and it should be the same as the actual carrier frequency used on the transmission.
+* **sensitivity**: it represents the threshold for deciding if a new frame has been received. Its value must belong to the interval [0, 1], as it will be compared with the autocorrelation of the received signal, and it is not recommended to modifying it.  
+* **tx_enc**: path for a file where the encoding used for transmitting messages will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
 
 ### Write Frame Data:
 
