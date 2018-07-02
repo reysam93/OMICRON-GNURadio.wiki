@@ -54,13 +54,25 @@ Parameters:
 * **bandwidth**: represent the bandwidth of the OFDM symbol. The supported options are 5 MHz, 10 MHz, and 20 MHz, as defined in the 802.11 standard.  
 * **chan_est**: indicates the algorithm that will be used to estimate the channel state and how has the received messages modified by this channel. The value should be an integer, and the different options are:
 
-[INSERT CHANNELS ESTIMATE ALGORITHM!]
+  * LS:   0
+  * LMS:  1
+  * COMB: 2
+  * STA:  3
 
 * **debug_encoding**: boolean value meant for debugging. It indicates if the transceiver should use the decided MCS based on the SNR, or a fixed value choose at the start of the execution, indicated on the _encoding_ parameter.
 * **delay_file**: path for a file where the delay between received frames will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
-* **encoding**: this integer value represent the fixed encoding that will be used if the _debug_encoding_ is set to true. The posible options, and the associated MCS are:
+* **encoding**: this integer value represent the fixed encoding that will be used if the _debug_encoding_ is set to true. The posible options, and the associated MCS are shown in the following table:
 
-[INSERT MCS AND ITS VALUE]
+  | MCS | Integer Value | Spectral Efficiency |
+  | --- | ------------- | ------------------- |
+  | BPSK 1/2 | 0 | 0.5 |
+  | BPSK 3/4 | 1 | 0.75 |
+  | QPSK 1/2 | 2 | 1 |
+  | QPSK 3/4 | 3 | 1.5 |
+  | 16-QAM 1/2 | 4 | 2 |
+  | 16-QAM 3/4 | 5 | 3 |
+  | 64-QAM 2/3 | 6 | 4 |
+  | 64-QAM 3/4 | 7 | 4.5 |
 
 * **frequency**: this parameter represents the carrier frequency in which the receiver antenna will be listening. It will be used for correcting the channel's effects over the received messages and it should be the same as the actual carrier frequency used on the transmission.
 * **sensitivity**: it represents the threshold for deciding if a new frame has been received. Its value must belong to the interval [0, 1], as it will be compared with the autocorrelation of the received signal, and it is not recommended to modifying it.  
