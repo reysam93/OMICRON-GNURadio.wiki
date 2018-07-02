@@ -11,10 +11,10 @@ Despite the fact that this double adaptive transceiver achieve a higher espectra
 ## Installation
 It is also posible to manually installing this module, without installing the other modules of this repository. For doing so it is necessary to install the dependencies first. After that, it is posible to install it by executing te following commands, assuming that you are in the root directory of this repository:
 
-`
+```
 cd gr-frequencyAdaptiveOFDM/
 sudo make clean-build
-`
+```
 
 ## Blocks
 Despite the fact that almost all of the blocks of this module have being modified for including this new feature, when comparing them with the blocks of the gr-adaptiveOFDM most of them looks exactly the same, using the same ports and parameters for configuring them. This is because we wanted that both modules could be used in the same way, making mor easier comparing them. For this reason, in this section will only explain the blocks which have any difference in its usage, while the rest of the block will only have a link to its wiki page inside the time adaptive transceiver module.
