@@ -34,13 +34,14 @@ Parameters:
   * **Tx Packets File**: path for a file where the number of transmitted packets will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
   * **Rx Packets File**: path for a file where the number of received packets will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
 
-### WiFi MAC:
 
+### WiFi MAC
+The purpose of this block is to process the MAC messages so they can be transmitted. It is one of the blocks that compose the WiFi MAC / Parse MAC hierarchical block and **it should not be used as an independent block**, outside the WiFi MAC / Parse MAC block.  
 
-### WiFi Parse MAC:
+### WiFi Parse MAC
+The purpose of this block is to process received MAC messages . It is one of the blocks that compose the WiFi MAC / Parse MAC hierarchical block and **it should not be used as an independent block**, outside the WiFi MAC / Parse MAC block. 
 
-
-### WiFi PHY Hier:
+### WiFi PHY Hier
 A hierarchical block which, also following the instructions of the 802.11 standard, takes care of the PHY level processing of frames, both for received and transmitted messages. When receiving a frame from the MAC level, it prepares the message by scrambling it, adding convolutional encoding along with a puncturing pattern for controlling the redundancy, and introducing it into an interleaver. Then, after adding the PHY header the OFDM symbols are generated and the message is ready to be send. In a similar way, it detects when a new frame has arrive, corrects the channel effects and, after reading the PHY header undo the all the preparations explained before, so at the end, the MAC frame is ready to be read.
 
 Ports:
@@ -78,7 +79,7 @@ Parameters:
 * **sensitivity**: it represents the threshold for deciding if a new frame has been received. Its value must belong to the interval [0, 1], as it will be compared with the autocorrelation of the received signal, and it is not recommended to modifying it.  
 * **tx_enc**: path for a file where the encoding used for transmitting messages will be written. It is used only for measuring the communication performance. If left to "", no file will be created.
 
-### Write Frame Data:
+### Write Frame Data
 The purpose of this block is summarise and write information about the communication process for measuring its performance. For every received frame, this block receives one asynchronous message from the **WiFi MAC / Parse MAC** block containing information about about each frame, so this block can process it and save it into the specified files.
 Ports:
 * **frame data**: input port where messages with the desired information is received. 
