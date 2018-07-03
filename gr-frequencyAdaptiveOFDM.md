@@ -17,6 +17,42 @@ sudo make clean-build
 ```
 
 ## Blocks
-Despite the fact that almost all of the blocks of this module have being modified for including this new feature, when comparing them with the blocks of the gr-adaptiveOFDM most of them looks exactly the same, using the same ports and parameters for configuring them. This is because we wanted that both modules could be used in the same way, making mor easier comparing them. For this reason, in this section will only explain the blocks which have any difference in its usage, while the rest of the block will only have a link to its wiki page inside the time adaptive transceiver module.
+Despite the fact that almost all of the blocks of this module have being modified for including this new feature, when comparing them with the blocks of the gr-adaptiveOFDM most of them looks exactly the same, using the same ports and parameters for configuring them, and has the same functionality, even if it is done in a slightly different way. This is because we wanted that both modules could be used in the same way, making easier comparing them. For this reason, in this section will only explain the blocks which have any difference in its usage, while the rest of the block will only have a link to its wiki page inside the time adaptive transceiver module.
+
+### WiFi MAC / Parse MAC
+The functionality and ports of this block are the same as the described in the gr-adaptiveOFDM module. Regarding its parameters, the only different are two new debug parameters added:
+* **Debug ACKs**: if set to True the block will print on the console the timing when a MAC frame is send, the time when an ACK is received and if a timeout has been detected, for helping debugging the transmission and reception of the ACK messages and the correct change of MCS when some ACKs have been missed. 
+* **Debug Delay**: when set to True the block will print information about the messages delays.
+
+For more information about its other parameters and ports, please look [here](https://github.com/reysam93/OMICRON-GNURadio/wiki/gr-adaptiveOFDM#wifi-mac--parse-mac).
+
+### WiFi PHY Hier
+The only different between this block and its equivalent inside the gr-adaptiveOFDM module is the variable **Encoding**. While in the other module it was an integer representing the MCS of the whole frame, in this case it is a Python array of length 5, where the first four number represent the modulation used in each resource block, and the fifth number represent the puncturing pattern applied to the whole frame. The posible options for the modulations for the RB are:
+
+| MCS | Integer Value |
+| --- | ------------- |
+| BPSK | 0 |
+| QPSK | 1 |
+| 16-QAM | 2 |
+| 64-QAM | 3 |
+
+Also, the posibles puncturing patterns are still of 1/2, 3/4 and 2/3, represented by 0, 1 and 2 respectively, but the puncturing of 2/3 must only be used when the whole frame is using 64-QAM modulation, and it will fail otherwise. So, a value for this parameter of [0,2,2,1,1] represents and MCS of BPSK, 16-QAM, 16-QAM, QPSK for each RB, with a puncturing pattern of 3/4. However, it is still only used when the **Debug Encoding** flag is set to True.
+More information about the ports and the other parameters is available [here](https://github.com/reysam93/OMICRON-GNURadio/wiki/gr-adaptiveOFDM#wifi-phy-hier)
+
+### Write Frame Data
+This block implements the same functionality and has the same ports and parameters as its homonym in the gr-adaptiveOFDM module. For this reason, for more information please look at [its wiki entry](https://github.com/reysam93/OMICRON-GNURadio/wiki/gr-adaptiveOFDM#write-frame-data).
+
+### RB Symbols Demux o Stream
+This simple block written in Python will receive an asynchronous message with the symbols of the different constellations received, and it will separate them by the RB they belong, convert them to complex number and send them for the corresponding port so the modulation used by each RB may be differentiated.
+ 
+Parameters:
+* **Length tag name**: tag used for converting the asynchronous message to different tagged streams. For more information check the information about the [Tagged Stream Blocks](https://www.gnuradio.org/doc/doxygen/page_tagged_stream_blocks.html).
+
+Ports:
+* **symbols_in**: asynchronous input port where the messages with the received symbols arrive.
+* **rb1**: complex output port for the symbols symbols associated with the RB 1.
+* **rb2**: complex output port for the symbols symbols associated with the RB 2.
+* **rb3**: complex output port for the symbols symbols associated with the RB 3.
+* **rb4**: complex output port for the symbols symbols associated with the RB 4.
 
 ## Example files
