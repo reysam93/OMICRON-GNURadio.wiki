@@ -37,7 +37,7 @@ The only different between this block and its equivalent inside the gr-adaptiveO
 | 64-QAM | 3 |
 
 Also, the posibles puncturing patterns are still of 1/2, 3/4 and 2/3, represented by 0, 1 and 2 respectively, but the puncturing of 2/3 must only be used when the whole frame is using 64-QAM modulation, and it will fail otherwise. So, a value for this parameter of [0,2,2,1,1] represents and MCS of BPSK, 16-QAM, 16-QAM, QPSK for each RB, with a puncturing pattern of 3/4. However, it is still only used when the **Debug Encoding** flag is set to True.
-More information about the ports and the other parameters is available [here](https://github.com/reysam93/OMICRON-GNURadio/wiki/gr-adaptiveOFDM#wifi-phy-hier)
+More information about the ports and the other parameters is available [here.](https://github.com/reysam93/OMICRON-GNURadio/wiki/gr-adaptiveOFDM#wifi-phy-hier)
 
 ### Write Frame Data
 This block implements the same functionality and has the same ports and parameters as its homonym in the gr-adaptiveOFDM module. For this reason, for more information please look at [its wiki entry](https://github.com/reysam93/OMICRON-GNURadio/wiki/gr-adaptiveOFDM#write-frame-data).
