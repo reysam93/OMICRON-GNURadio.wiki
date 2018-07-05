@@ -33,10 +33,10 @@ Depending on the GNU Radio version, it is posible that after installing one of a
 
 ## Contents
 ### gr-adaptiveOFDM
-This module includes the blocks necessary for creating a Wi-Fi transceiver capable of adapt the MCS to the time variations of the channel. This is compatible with the 802.11 standard and presents a few examples, both simulated and real.
+This module includes the blocks necessary for creating a Wi-Fi transceiver capable of adapt the MCS to the time variations of the channel. This is compatible with the 802.11 standard and presents a few examples, both simulated and real. More information is available [here](https://github.com/reysam93/OMICRON-GNURadio/wiki/gr-adaptiveOFDM).
 
 ### gr-frequencyAdaptiveOFDM
-The transceiver implemented here gives one step further in adapting the MCS. The blocks created in this module are prepared for adapting the MCS used not only to the time variations of the channel, but also to its frequency variations. For doing so, the OFDM symbols are divided on 4 resource blocks (RB), so each RB is capable of presenting a modulation independent of the others.
+The transceiver implemented here gives one step further in adapting the MCS. The blocks created in this module are prepared for adapting the MCS used not only to the time variations of the channel, but also to its frequency variations. For doing so, the OFDM symbols are divided on 4 resource blocks (RB), so each RB is capable of presenting a modulation independent of the others. More information is available [here](https://github.com/reysam93/OMICRON-GNURadio/wiki/gr-frequencyAdaptiveOFDM).
 
 ### Experiments
 In this folder contains file for making simulations and real experiment automatically, and Python scripts for reading the files written as output of the execution and summarizing its results. Its also includes some transmitter and receivers so they can be executed and compared.
