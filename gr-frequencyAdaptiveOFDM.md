@@ -6,7 +6,7 @@ For implementing this feature, the OFDM symbols have been divided in 4 resource 
 
 Despite the fact that this double adaptive transceiver achieve a higher espectral efficiency than the previous version (the time adaptive transceiver), it has the counterpart that **it is not standard compliant**, at we have had to change the PHY header for indicating the MCS of the different RB and the puncturing of the whole frame. 
 
-[Add example??]
+A demonstration is available [here](https://www.youtube.com/watch?v=C-X4n727Ibc).
 
 ## Installation
 It is also posible to manually installing this module, without installing the other modules of this repository. For doing so it is necessary to install the dependencies first. After that, it is posible to install it by executing te following commands, assuming that you are in the root directory of this repository:
