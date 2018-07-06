@@ -11,5 +11,3 @@
   - [What is this?](https://github.com/reysam93/OMICRON-GNURadio/wiki/gr-frequencyAdaptiveOFDM#what-is-this)
   - [Installation](https://github.com/reysam93/OMICRON-GNURadio/wiki/gr-frequencyAdaptiveOFDM#installation)
   - [Blocks](https://github.com/reysam93/OMICRON-GNURadio/wiki/gr-frequencyAdaptiveOFDM#blocks)
-
-- [Running examples]
